@@ -40,32 +40,34 @@ This writes a message to the kernel log buffer, and we can see it by running ``d
 save and exit your text editor.
 
 
+### Configuring the driver as loadable module.
 
-### Configuring the driver as loadable module
-Set
+Set CONFIG_USB_VIDEO_CLASS in the .config file as show below and save it
 ```
         CONFIG_USB_VIDEO_CLASS=m
 ``` 
-in the .config file and save it
+
 
 #### Recompile your kernel:
-		time make -j4 ARCH=x86_64
+```
+	time make -j4 ARCH=x86_64
+```
 I like timing my compilation, that's why i have ``time`` before ``make``. It's optional and can be omitted
 
-then install the modules:
+Then install the modules:
 ```
-		sudo make modules_install
+	sudo make modules_install
 ```
 		
 Or compile and install the modules at the same time with:    
 ```
-		make -j4 ARCH=x86_64 && sudo make modules_install
+	make -j4 ARCH=x86_64 && sudo make modules_install
 ```
 
-so because the driver was configured as module, we don't have to reboot to test it.
+So because the driver was configured as module, we don't have to reboot to test it.
 load the driver:
 ```
-		sudo modprobe uvcvideo or sudo modprobe -r uvcvideo  
+	sudo modprobe uvcvideo or sudo modprobe -r uvcvideo  
 ```
 		
 to ensure your driver got loaded run the kernel log message 
