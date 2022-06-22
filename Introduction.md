@@ -10,6 +10,6 @@ My appreciation goes Linux foundation for providing a free basic introductory [c
 
 [Selective compilation](https://github.com/paulnwoko/My-Linux-learning-journey/wiki/Selective-Driver,-Module-and-Source-Compilation)
 
-[Generating and sending patches]()
+[Generating and sending patches to maintainers for review](https://github.com/paulnwoko/My-Linux-learning-journey/wiki/Generating-and-Sending-Patch)
 
 [Writing a new device driver]()
