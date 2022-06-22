@@ -42,7 +42,7 @@ save and exit your text editor.
 
 ### Configuring the driver as loadable module.
 
-Set CONFIG_USB_VIDEO_CLASS in the .config file as show below and save it
+Set ``CONFIG_USB_VIDEO_CLASS`` in the .config file as show below and save it
 ```
         CONFIG_USB_VIDEO_CLASS=m
 ``` 
@@ -89,21 +89,20 @@ if you run ``lsmod`` you will notice that driver is no longer present
 
 ### configuring the driver as builtin module:
 as builtin module the driver is loaded at boot time
-Set
+In the ``.config`` file, set ``CONFIG_USB_VIDEO_CLASS`` as built-in as show below and save the file
 ```
 	CONFIG_USB_VIDEO_CLASS=y
 ```
-in the ``.config`` file and save it
 
 	
-#### recompile and install your kernel
+#### Recompile and install your kernel
 ```
 		make -j4 ARCH=x86_64 && sudo make modules_install
 ```
-then reboot. 
+Then reboot. 
 
 use ``dmesg|less`` to see the kernel log message
-or ``lsmod`` to see the loaded modules
+or ``lsmod`` to see it in the list of loaded modules
 
 
 
