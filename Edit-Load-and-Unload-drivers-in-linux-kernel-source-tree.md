@@ -106,7 +106,7 @@ or ``lsmod`` to see it in the list of loaded modules
 
 
 
-### reference and learning resources
+### The learning resources i used
 
 [Beginner's guide to linux kernel development(LFD103)](https://trainingportal.linuxfoundation.org/learn/course/a-beginners-guide-to-linux-kernel-development-lfd103/writing-your-first-kernel-patch/writing-your-first-kernel-patch?page=6)
 
