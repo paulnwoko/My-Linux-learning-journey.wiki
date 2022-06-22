@@ -10,29 +10,29 @@ search for the driver you wish to modify. I'm modifying the uvcvideo driver. uvc
 next thing to do is to locate the drivers .c and .h in the kernel repository. you can use ``git grep`` to find it.
 so run: 
 ```
-        git grep uvcvideo -- '*Makefile'
+git grep uvcvideo -- '*Makefile'
 ```
 	
 you will see the path to the ``.c`` and ``.h`` files in the result which is this ``drivers/media/usb/uvc/`` in my case
 
 view files in the directory with:
 ```
-	ls drivers/media/usb/uvc/
+ls drivers/media/usb/uvc/
 ```
 
 
 The dirver i'm looking for is ``uvc_driver.c`` so I'll open it with nano text editor.
 ```
-	nano drivers/media/usb/uvc/uvc_driver.c
+nano drivers/media/usb/uvc/uvc_driver.c
 ```
 	
 press ``ctrl+w`` to search for a probe function ``_probe``. inside the function put the following C statement
 ```
-   printk(KERN INFO "changed uvcvideo driver")
+printk(KERN INFO "changed uvcvideo driver")
 
  or 
 
-   pr_info("changed uvcvideo driver")
+pr_info("changed uvcvideo driver")
 ``` 
 This writes a message to the kernel log buffer, and we can see it by running ``dmesg``.
 
@@ -44,35 +44,35 @@ save and exit your text editor.
 
 Set ``CONFIG_USB_VIDEO_CLASS`` in the .config file as show below and save it
 ```
-        CONFIG_USB_VIDEO_CLASS=m
+CONFIG_USB_VIDEO_CLASS=m
 ``` 
 
 
 #### Recompile your kernel:
 ```
-	time make -j4 ARCH=x86_64
+time make -j4 ARCH=x86_64
 ```
 I like timing my compilation, that's why i have ``time`` before ``make``. It's optional and can be omitted
 
 Then install the modules:
 ```
-	sudo make modules_install
+sudo make modules_install
 ```
 		
 Or compile and install the modules at the same time with:    
 ```
-	make -j4 ARCH=x86_64 && sudo make modules_install
+make -j4 ARCH=x86_64 && sudo make modules_install
 ```
 
 So because the driver was configured as module, we don't have to reboot to test it.
 load the driver:
 ```
-	sudo modprobe uvcvideo or sudo modprobe -r uvcvideo  
+sudo modprobe uvcvideo or sudo modprobe -r uvcvideo  
 ```
 		
 to ensure your driver got loaded run the kernel log message 
 ```
-		dmesg|less 
+  dmesg|less 
 ```
 then press ``/`` to enter search, and type "changed" and press enter. you should see ``"registered new interface driver uvcvideo
 "`` and the printk string
@@ -81,7 +81,7 @@ you can as well use ``lsmod`` to list the currently loaded module on your system
 ### Unloading the driver:
 Run the command below
 ```
-		sudo rmmod uvcvideo
+  sudo rmmod uvcvideo
 ```
 Use ``dmesg|less`` to view the log message as done before and you should see ``"deregistered new interface driver uvcvideo"`` message
 if you run ``lsmod`` you will notice that driver is no longer present
@@ -91,13 +91,13 @@ if you run ``lsmod`` you will notice that driver is no longer present
 as builtin module the driver is loaded at boot time
 In the ``.config`` file, set ``CONFIG_USB_VIDEO_CLASS`` as built-in as show below and save the file
 ```
-	CONFIG_USB_VIDEO_CLASS=y
+  CONFIG_USB_VIDEO_CLASS=y
 ```
 
 	
 #### Recompile and install your kernel
 ```
-		make -j4 ARCH=x86_64 && sudo make modules_install
+  make -j4 ARCH=x86_64 && sudo make modules_install
 ```
 Then reboot. 
 
