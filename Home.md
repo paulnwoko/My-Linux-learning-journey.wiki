@@ -4,7 +4,7 @@
 
 [Modifying a driver in the kernel source tree and reconfiguring it as a module or as builtin](https://github.com/paulnwoko/My-Linux-learning-journey/wiki/Edit-Load-and-Unload-drivers-in-linux-kernel-source-tree)
 
-[Selective compilation]()
+[Selective compilation](https://github.com/paulnwoko/My-Linux-learning-journey/wiki/Selective-Driver,-Module-and-Source-Compilation)
 
 [generating and sending patches]()
 
