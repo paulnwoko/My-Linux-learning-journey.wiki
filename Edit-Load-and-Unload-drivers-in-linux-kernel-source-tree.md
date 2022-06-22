@@ -2,7 +2,7 @@
 Here i will described how to edit a driver, reconfigure a driver as either buit-in module or as loadable module, recompiling and installing the kernel with out reboot
 
 
-### finding and modifying a driver:
+### Finding and modifying a driver:
 
 search for the driver you wish to modify. I'm modifying the uvcvideo driver. uvcvideo is a USB Video Class (UVC) media driver for video input devices, such as webcams. It supports webcams on laptops. To see modules currently loaded on your system, run the command ``lsmod`` on your terminal
 
