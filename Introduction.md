@@ -1,9 +1,9 @@
 ## Welcome to the My-Linux-learning-journey wiki!
-been playing with Linux kernel lately, trying to to understand how the kernel works and how to customize and compile it for different hardware architectures. So far i have made some real progress. What you see here are some of the notes I took while experimenting and learning about Linux kernel development and maintenance.
+been playing with the Linux kernel lately, trying to understand how the kernel works and how to customize and compile it for different hardware architectures. So far I have made some real progress. What you see here are some of the notes I took while experimenting and learning about Linux kernel development and maintenance.
 
 My appreciation goes Linux foundation for providing a free basic introductory [course](https://trainingportal.linuxfoundation.org/learn/course/a-beginners-guide-to-linux-kernel-development-lfd103/course-introduction/course-information?page=1) on Linux kernel development. the course explains the kernel development cycle and coding ethics and other very useful topics that can help one get started as a contributor.
 
-My aim is to develop solid understanding of the Linux kernel and develop skills that will enable me pursue a long term career related to developing and maintaining Linux and Embedded Linux systems
+My aim is to develop a solid understanding of the Linux kernel and develop skills that will enable me to pursue a long-term career in developing and maintaining Linux and Embedded Linux systems
 
 
 * [How I compiled Linux kernel from upstream source on my Ubuntu machine](https://github.com/paulnwoko/My-Linux-learning-journey/wiki/How-i-compiled-linux-kernel-to-source)
